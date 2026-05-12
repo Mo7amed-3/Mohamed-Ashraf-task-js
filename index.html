@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mohamed Ashraf</title>
+
+<style>
+  body {
+    margin: 0;
+    background: #06142d;
+    font-family: Arial, sans-serif;
+  }
+
+  section {
+    padding: 30px 20px;
+  }
+
+
+  #site1 * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
+
+  #site1 .container {
+    max-width: 1260px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 26px;
+  }
+
+  #site1 .right {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  #site1 .card {
+    border-radius: 16px;
+    padding: 18px;
+    border: 3px solid;
+    background: rgba(255,255,255,0.03);
+    color: white;
+  }
+
+  #site1 .cyan { border-color: #00d7ff; }
+
+  #site1 .card h2 { font-size: 18px; margin-bottom: 14px; }
+
+  #site1 .palette {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+  }
+
+  #site1 .color-box {
+    height: 230px;
+    border-radius: 10px;
+    display: flex;
+    align-items: end;
+    padding: 10px;
+    font-weight: bold;
+    color: black;
+    cursor: pointer;
+  }
+
+
+  #site2 * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+  }
+
+  #site2 {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  #site2 .card {
+    width: 900px;
+    max-width: 100%;
+    background: #10273a;
+    border: 2px solid #00cfff;
+    border-radius: 12px;
+    padding: 18px;
+  }
+
+  #site2 .title {
+    color: #ffffff;
+    font-size: 22px;
+    font-weight: bold;
+    margin-bottom: 22px;
+  }
+
+  #site2 .table-box {
+    border: 2px solid #00cfff;
+    overflow: hidden;
+  }
+
+  #site2 table {
+    width: 100%;
+    border-collapse: collapse;
+    color: #d7e8f5;
+  }
+
+  #site2 thead {
+    background: #11435a;
+  }
+
+  #site2 th, #site2 td {
+    padding: 14px 18px;
+    text-align: left;
+    font-size: 14px;
+  }
+
+  #site2 tbody tr:nth-child(odd) {
+    background: #0d2a3f;
+  }
+
+  #site2 tbody tr:nth-child(even) {
+    background: #123147;
+  }
+
+  #site2 .active {
+    color: #00e6a8;
+    font-weight: bold;
+  }
+
+  #site2 .pending {
+    color: #ffd54f;
+    font-weight: bold;
+  }
+
+  #site2 .inactive {
+    color: #ff4fa3;
+    font-weight: bold;
+  }
+
+
+  #site3 * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+  }
+
+  #site3 .container {
+    max-width: 1220px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1.15fr 0.9fr 0.9fr;
+    gap: 22px;
+  }
+
+  #site3 .card {
+    border-radius: 16px;
+    padding: 18px;
+    border: 3px solid;
+    background: rgba(255,255,255,0.02);
+    color: white;
+  }
+
+  #site3 .cyan {
+    border-color: #00d7ff;
+  }
+
+  #site3 .card h2 {
+    font-size: 18px;
+    margin-bottom: 16px;
+  }
+
+  #site3 .preview {
+    background: rgba(0,0,0,0.25);
+    border-radius: 12px;
+    padding: 18px;
+  }
+
+  #site3 #taskInput {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    outline: none;
+    border-radius: 6px;
+    background: #1c2a44;
+    color: #fff;
+    margin-bottom: 12px;
+    font-size: 16px;
+  }
+
+  #site3 .task-item {
+    background: #39465d;
+    padding: 12px 14px;
+    border-radius: 4px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #000;
+    font-size: 16px;
+  }
+
+  #site3 .actions button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: rgba(255,255,255,0.65);
+    margin-left: 8px;
+    font-size: 14px;
+  }
+</style>
+</head>
+<body>
+
+<section id="site1">
+  <div class="container">
+    <div class="right" style="grid-column: 1 / span 2;">
+      <div class="card cyan">
+        <h2>Color Palette Preview</h2>
+        <div class="palette" id="palette"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="site2">
+  <div class="card">
+    <div class="title">Generated Table Preview</div>
+
+    <div class="table-box">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Role</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="table-body"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="site3">
+  <div class="container">
+    <div class="card cyan" style="grid-column: 1 / span 3;">
+      <h2>Tasks</h2>
+      <div class="preview">
+        <input type="text" id="taskInput" placeholder="Enter task..." />
+        <div id="taskList"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  function getRandomColor() {
+    const r = Math.floor(Math.random() * 256);
+    const g = Math.floor(Math.random() * 256);
+    const b = Math.floor(Math.random() * 256);
+    return '#' + [r, g, b].map(x => x.toString(16).padStart(2, '0')).join('').toUpperCase();
+  }
+
+  function copyColor(color) {
+    navigator.clipboard.writeText(color);
+    alert('Color copied!');
+  }
+
+  function createPalette() {
+    const palette = document.getElementById('palette');
+    palette.innerHTML = '';
+
+    for (let i = 0; i < 5; i++) {
+      const color = getRandomColor();
+      const box = document.createElement('div');
+      box.className = 'color-box';
+      box.style.background = color;
+      box.textContent = color.replace('#', '');
+      box.addEventListener('click', () => copyColor(color));
+      palette.appendChild(box);
+    }
+  }
+
+  createPalette();
+
+  const data = [
+    { id: 1, name: 'John Doe', role: 'Developer', status: 'Active' },
+    { id: 2, name: 'Jane Smith', role: 'Designer', status: 'Pending' },
+    { id: 3, name: 'Bob Johnson', role: 'Manager', status: 'Active' },
+    { id: 4, name: 'Alice Brown', role: 'QA Engineer', status: 'Inactive' }
+  ];
+
+  const tableBody = document.getElementById('table-body');
+
+  data.forEach(item => {
+    const row = document.createElement('tr');
+
+    row.innerHTML = `
+      <td>${item.id}</td>
+      <td>${item.name}</td>
+      <td>${item.role}</td>
+      <td class="${item.status.toLowerCase()}">${item.status}</td>
+    `;
+
+    tableBody.appendChild(row);
+  });
+
+  const input = document.getElementById('taskInput');
+  const list = document.getElementById('taskList');
+
+  let tasks = [
+    { id: 1, text: 'Buy groceries' },
+    { id: 2, text: 'Walk the dog' },
+    { id: 3, text: 'Read book' }
+  ];
+
+  function renderTasks() {
+    list.innerHTML = '';
+    tasks.forEach(task => {
+      const div = document.createElement('div');
+      div.className = 'task-item';
+      div.innerHTML = `
+        <span>${task.text}</span>
+        <div class="actions">
+          <button onclick="editTask(${task.id})">Edit</button>
+          <button onclick="deleteTask(${task.id})">Delete</button>
+        </div>
+      `;
+      list.appendChild(div);
+    });
+  }
+
+  function addTask() {
+    if (!input.value.trim()) return;
+    const task = {
+      id: Date.now(),
+      text: input.value
+    };
+    tasks.push(task);
+    input.value = '';
+    renderTasks();
+  }
+
+  function editTask(id) {
+    const task = tasks.find(t => t.id === id);
+    const newText = prompt('Edit task', task.text);
+    if (newText !== null && newText.trim()) {
+      tasks = tasks.map(task =>
+        task.id === id ? { ...task, text: newText } : task
+      );
+      renderTasks();
+    }
+  }
+
+  function deleteTask(id) {
+    tasks = tasks.filter(task => task.id !== id);
+    renderTasks();
+  }
+
+  input.addEventListener('keydown', e => {
+    if (e.key === 'Enter') addTask();
+  });
+
+  renderTasks();
+</script>
+
+</body>
+</html>
